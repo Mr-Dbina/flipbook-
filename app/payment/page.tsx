@@ -1,0 +1,128 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import ScreenShell from "@/app/_components/screen-shell";
+import BoothButton from "@/app/_components/booth-button";
+import { ArrowLeft, Cash, Check, Phone } from "@/app/_components/icons";
+
+type Phase = "choose" | "cash" | "qr" | "confirmed";
+
+/** Decorative fake QR — purely cosmetic for the simulated scan-to-pay flow. */
+function FakeQR() {
+  const cells = 13;
+  return (
+    <div
+      className="grid gap-[2px] rounded-2xl bg-white p-3 shadow-inner"
+      style={{ gridTemplateColumns: `repeat(${cells}, 1fr)` }}
+    >
+      {Array.from({ length: cells * cells }).map((_, i) => {
+        const r = Math.floor(i / cells);
+        const c = i % cells;
+        const inFinder =
+          (r < 4 && c < 4) ||
+          (r < 4 && c > cells - 5) ||
+          (r > cells - 5 && c < 4);
+        const on = inFinder ? (r + c) % 2 === 0 || r === 0 || c === 0 : (i * 7) % 3 === 0;
+        return (
+          <span
+            key={i}
+            className={`aspect-square rounded-[1px] ${on ? "bg-ink" : "bg-transparent"}`}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+export default function PaymentPage() {
+  const router = useRouter();
+  const [phase, setPhase] = useState<Phase>("choose");
+
+  // Once confirmed, auto-advance to capture.
+  useEffect(() => {
+    if (phase !== "confirmed") return;
+    const timer = setTimeout(() => router.push("/capture"), 1600);
+    return () => clearTimeout(timer);
+  }, [phase, router]);
+
+  return (
+    <ScreenShell
+      step={1}
+      title={phase === "confirmed" ? "Payment confirmed!" : "Choose how to pay"}
+      subtitle={phase === "confirmed" ? "Getting your booth ready…" : "One flip book — $5.00"}
+    >
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
+        {phase === "choose" && (
+          <div className="grid w-full max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
+            <button
+              onClick={() => setPhase("cash")}
+              className="animate-fade-in flex flex-col items-center gap-3 rounded-3xl bg-cream p-10 shadow-md transition-all hover:-translate-y-1 hover:bg-white active:scale-95 cursor-pointer"
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-blush-soft text-blush-deep">
+                <Cash className="h-10 w-10" />
+              </span>
+              <span className="font-display text-2xl font-semibold text-ink">Insert Cash</span>
+              <span className="text-ink-soft">Pop your bill into the slot</span>
+            </button>
+            <button
+              onClick={() => setPhase("qr")}
+              className="animate-fade-in flex flex-col items-center gap-3 rounded-3xl bg-cream p-10 shadow-md transition-all hover:-translate-y-1 hover:bg-white active:scale-95 cursor-pointer"
+              style={{ animationDelay: "90ms" }}
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-blush-soft text-blush-deep">
+                <Phone className="h-10 w-10" />
+              </span>
+              <span className="font-display text-2xl font-semibold text-ink">Scan QR</span>
+              <span className="text-ink-soft">Pay from your phone</span>
+            </button>
+          </div>
+        )}
+
+        {phase === "cash" && (
+          <div className="animate-fade-in flex flex-col items-center gap-6 text-center">
+            <span className="flex h-28 w-28 items-center justify-center rounded-3xl bg-blush-soft text-blush-deep animate-pulse-soft">
+              <Cash className="h-14 w-14" />
+            </span>
+            <p className="max-w-md text-xl text-ink">
+              Please insert your cash into the slot below.
+            </p>
+            <div className="flex gap-4">
+              <BoothButton variant="secondary" onClick={() => setPhase("choose")}>
+                <ArrowLeft className="h-5 w-5" />
+                Back
+              </BoothButton>
+              <BoothButton onClick={() => setPhase("confirmed")}>
+                Cash inserted
+              </BoothButton>
+            </div>
+          </div>
+        )}
+
+        {phase === "qr" && (
+          <div className="animate-fade-in flex flex-col items-center gap-5 text-center">
+            <FakeQR />
+            <p className="text-lg text-ink">Scan with your phone camera to pay.</p>
+            <div className="flex gap-4">
+              <BoothButton variant="secondary" onClick={() => setPhase("choose")}>
+                <ArrowLeft className="h-5 w-5" />
+                Back
+              </BoothButton>
+              <BoothButton onClick={() => setPhase("confirmed")}>
+                Simulate scan
+              </BoothButton>
+            </div>
+          </div>
+        )}
+
+        {phase === "confirmed" && (
+          <div className="animate-pop flex flex-col items-center gap-4">
+            <span className="flex h-32 w-32 items-center justify-center rounded-full bg-mint text-ink shadow-lg">
+              <Check className="h-16 w-16" />
+            </span>
+          </div>
+        )}
+      </div>
+    </ScreenShell>
+  );
+}
