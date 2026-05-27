@@ -15,38 +15,7 @@ const MIN_PRINT_MS = 2600;
 const FLIP_MS = 120;
 const THANKS_RESET_MS = 25000;
 
-/** A bound flip book that thumbs through the baked pages. */
-function FlipbookPlayer({ pages }: { pages: string[] }) {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (pages.length === 0) return;
-    const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % pages.length);
-    }, FLIP_MS);
-    return () => clearInterval(timer);
-  }, [pages.length]);
-
-  if (pages.length === 0) return null;
-
-  return (
-    <div className="[perspective:1200px]">
-      <div className="relative">
-        {/* page-stack thickness peeking out behind */}
-        <div className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-r-xl bg-ink/15" />
-        <div className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-r-xl bg-ink/25" />
-        {/* booklet body */}
-        <div className="relative flex overflow-hidden rounded-xl shadow-2xl shadow-ink/25">
-          <img
-            src={pages[index]}
-            alt="Flip book page"
-            className="block h-[38cqh] w-auto object-cover"
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
+import FlipbookPlayer from "@/app/_components/flipbook-player";
 
 export default function OutputPage() {
   const router = useRouter();
@@ -76,7 +45,7 @@ export default function OutputPage() {
       framesPerClip: FRAMES_PER_CLIP,
       filter,
       frame,
-      smoothing: faceEnhance.smoothing,
+      smoothing: faceEnhance.smoothing || faceEnhance.beauty,
       onProgress: (done, total) => setProgress(done / total),
     })
       .then((result) => {

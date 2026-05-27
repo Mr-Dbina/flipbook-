@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import ScreenShell from "@/app/_components/screen-shell";
 import BoothButton from "@/app/_components/booth-button";
-import StopMotionVideo from "@/app/_components/stop-motion-video";
+import SmoothedVideo from "@/app/_components/smoothed-video";
 import { ArrowLeft, ArrowRight } from "@/app/_components/icons";
 import { useBooth } from "@/app/_lib/booth-context";
 import {
@@ -52,9 +52,9 @@ export default function EnhancePage() {
               key={url}
               className="overflow-hidden rounded-xl bg-ink/80 shadow-md"
             >
-              <StopMotionVideo
+              <SmoothedVideo
                 src={url}
-                smoothing={faceEnhance.smoothing}
+                smoothing={faceEnhance.smoothing || faceEnhance.beauty}
                 style={{ filter }}
                 className="aspect-[470/314] w-[clamp(120px,16vw,190px)] object-cover"
               />

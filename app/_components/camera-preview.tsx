@@ -81,7 +81,7 @@ export default function CameraPreview({
         autoPlay
         style={{
           filter,
-          transform: mirrored ? "scaleX(-1)" : undefined,
+          transform: mirrored ? "rotateY(180deg)" : undefined,
         }}
         className={`h-full w-full object-cover ${className}`}
       />

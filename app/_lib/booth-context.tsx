@@ -4,7 +4,9 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -34,6 +36,8 @@ export type BoothState = {
   faceEnhance: FaceEnhance;
   colorFilter: ColorFilter;
   frame: FrameChoice;
+  rawBitmaps: ImageBitmap[];
+  isExtracting: boolean;
 };
 
 const defaultState: BoothState = {
@@ -41,6 +45,8 @@ const defaultState: BoothState = {
   faceEnhance: { smoothing: false, brightness: false, beauty: false },
   colorFilter: "none",
   frame: { kind: "solid", value: "#f4a9c7" },
+  rawBitmaps: [],
+  isExtracting: false,
 };
 
 type BoothContextValue = BoothState & {
@@ -88,8 +94,44 @@ export function BoothProvider({ children }: { children: ReactNode }) {
       faceEnhance: { smoothing: false, brightness: false, beauty: false },
       colorFilter: "none",
       frame: { kind: "solid", value: "#f4a9c7" },
+      rawBitmaps: [],
+      isExtracting: false,
     });
   }, []);
+
+  const extractIdRef = useRef(0);
+
+  // Background extraction effect: run extractRawFrames whenever media/filters change
+  // so the frames are fully built by the time the user reaches the Frame preview page.
+  useEffect(() => {
+    const validClips = state.clips.filter((c): c is Blob => c !== null);
+    if (validClips.length === 0) return;
+
+    const id = ++extractIdRef.current;
+    setState((prev) => ({ ...prev, isExtracting: true }));
+
+    // Import lazily to avoid circular module resolution at the top level
+    Promise.all([
+      import("@/app/_lib/extract-frames"),
+      import("@/app/_lib/filters")
+    ]).then(([{ extractRawFrames }, { buildFilterString }]) => {
+      extractRawFrames(validClips, {
+        framesPerClip: 6,
+        filter: buildFilterString(state.colorFilter, state.faceEnhance),
+        smoothing: state.faceEnhance.smoothing || state.faceEnhance.beauty,
+      })
+        .then((bitmaps) => {
+          if (id === extractIdRef.current) {
+            setState((prev) => ({ ...prev, rawBitmaps: bitmaps, isExtracting: false }));
+          }
+        })
+        .catch(() => {
+          if (id === extractIdRef.current) {
+            setState((prev) => ({ ...prev, isExtracting: false }));
+          }
+        });
+    });
+  }, [state.clips, state.colorFilter, state.faceEnhance]);
 
   const value = useMemo<BoothContextValue>(
     () => ({

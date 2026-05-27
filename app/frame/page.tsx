@@ -1,37 +1,56 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import ScreenShell from "@/app/_components/screen-shell";
 import BoothButton from "@/app/_components/booth-button";
-import FramedMedia from "@/app/_components/framed-media";
-import StopMotionVideo from "@/app/_components/stop-motion-video";
+
 import { ArrowLeft, FrameMotif, Printer } from "@/app/_components/icons";
 import { useBooth } from "@/app/_lib/booth-context";
 import { buildFilterString } from "@/app/_lib/filters";
+import { extractRawFrames, renderPreviewCanvas } from "@/app/_lib/extract-frames";
 import { SOLID_SWATCHES, THEMED_FRAMES } from "@/app/_lib/frames";
+
+const FRAMES_PER_CLIP = 6;
 
 export default function FramePage() {
   const router = useRouter();
-  const { clips, hasAllClips, frame, faceEnhance, colorFilter, setFrame } = useBooth();
+  const {
+    clips,
+    hasAllClips,
+    frame,
+    faceEnhance,
+    colorFilter,
+    setFrame,
+    rawBitmaps,
+    isExtracting,
+  } = useBooth();
   const [tab, setTab] = useState<"solid" | "themed">(frame.kind);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (!hasAllClips) router.replace("/");
   }, [hasAllClips, router]);
+  
+  const [pageIndex, setPageIndex] = useState(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Object URL synced to the clip; StrictMode-safe create/revoke.
+  // Render the current frame on the canvas
   useEffect(() => {
-    const blob = clips.find((c): c is Blob => c !== null);
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [clips]);
+    if (rawBitmaps.length === 0 || !canvasRef.current || isExtracting) return;
+    const bmp = rawBitmaps[pageIndex];
+    if (bmp) {
+      renderPreviewCanvas(canvasRef.current, bmp, frame);
+    }
+  }, [rawBitmaps, pageIndex, frame, isExtracting]);
 
-  const filter = buildFilterString(colorFilter, faceEnhance);
+  // Cycle through pages at 120ms (matches output page flipbook speed)
+  useEffect(() => {
+    if (rawBitmaps.length === 0 || isExtracting) return;
+    const timer = setInterval(() => {
+      setPageIndex((i) => (i + 1) % rawBitmaps.length);
+    }, 120);
+    return () => clearInterval(timer);
+  }, [rawBitmaps.length, isExtracting]);
 
   return (
     <ScreenShell
@@ -42,24 +61,26 @@ export default function FramePage() {
       <div className="flex min-h-0 flex-1 flex-col gap-6 lg:flex-row">
         {/* Final preview */}
         <div className="flex flex-1 items-center justify-center p-4">
-          <div 
-            className="relative [container-type:size]"
-            style={{ 
-              height: "clamp(120px, 30dvh, 240px)", 
-              aspectRatio: "776/389" 
-            }}
-          >
-            <FramedMedia frame={frame} className="h-full w-full">
-            {previewUrl && (
-              <StopMotionVideo
-                src={previewUrl}
-                smoothing={faceEnhance.smoothing}
-                style={{ filter }}
-                className="h-full w-full object-cover"
-              />
-            )}
-            </FramedMedia>
-          </div>
+          {isExtracting && rawBitmaps.length === 0 ? (
+            <div className="flex flex-col items-center gap-3">
+              <div className="h-10 w-10 animate-spin rounded-full border-4 border-cream border-t-blush-deep" />
+              <p className="font-display text-sm text-ink-soft">Building preview…</p>
+            </div>
+          ) : rawBitmaps.length > 0 ? (
+            <div className="[perspective:1200px]">
+              <div className="relative">
+                <div className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-r-xl bg-ink/15" />
+                <div className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-r-xl bg-ink/25" />
+                <div className="relative flex overflow-hidden rounded-xl shadow-2xl shadow-ink/25">
+                  <canvas
+                    ref={canvasRef}
+                    className="block"
+                    style={{ maxHeight: "clamp(140px, 32dvh, 280px)", width: "auto" }}
+                  />
+                </div>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         {/* Frame chooser */}

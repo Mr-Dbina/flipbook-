@@ -6,7 +6,7 @@ import ScreenShell from "@/app/_components/screen-shell";
 import BoothButton from "@/app/_components/booth-button";
 import CameraPreview from "@/app/_components/camera-preview";
 import Countdown from "@/app/_components/countdown";
-import StopMotionVideo from "@/app/_components/stop-motion-video";
+import SmoothedVideo from "@/app/_components/smoothed-video";
 import { ArrowRight, Check, Refresh } from "@/app/_components/icons";
 import { CLIP_COUNT, useBooth } from "@/app/_lib/booth-context";
 
@@ -157,7 +157,7 @@ export default function CapturePage() {
                   className="animate-fade-in overflow-hidden rounded-2xl bg-ink/80 shadow-md"
                   style={{ animationDelay: `${i * 100}ms` }}
                 >
-                  <StopMotionVideo
+                  <SmoothedVideo
                     src={url}
                     className="aspect-[470/314] w-full object-cover"
                   />
@@ -172,7 +172,7 @@ export default function CapturePage() {
         ) : (
           <>
             <div className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-3xl bg-ink shadow-xl">
-              <CameraPreview onStream={handleStream} />
+              <CameraPreview onStream={handleStream} mirrored={true} />
 
               {mode === "countdown" && <Countdown onComplete={startRecording} />}
 
@@ -192,7 +192,7 @@ export default function CapturePage() {
               )}
 
               {mode === "review" && reviewUrl && (
-                <StopMotionVideo
+                <SmoothedVideo
                   key={reviewUrl}
                   src={reviewUrl}
                   className="absolute inset-0 z-10 h-full w-full object-cover"

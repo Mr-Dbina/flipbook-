@@ -59,7 +59,7 @@ export const FACE_ENHANCERS: FaceEnhanceOption[] = [
     id: "beauty",
     label: "Beauty",
     description: "Glow + gentle pop",
-    css: "brightness(1.12) saturate(1.15) blur(0.8px)",
+    css: "brightness(1.12) saturate(1.15)", // blur handled by bilateral filter
   },
 ];
 

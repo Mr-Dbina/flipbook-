@@ -30,9 +30,9 @@ export function applyBilateralFilter(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
-  radius = 4,
-  threshold = 30,
-  strength = 0.75,
+  radius = 3,
+  threshold = 25,
+  strength = 0.65,
 ): void {
   const imageData = ctx.getImageData(0, 0, width, height);
   const src = imageData.data; // Uint8ClampedArray RGBA

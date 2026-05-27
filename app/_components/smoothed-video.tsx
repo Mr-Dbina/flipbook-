@@ -4,103 +4,96 @@ import { useEffect, useRef } from "react";
 import { applyBilateralFilter } from "@/app/_lib/bilateral-filter";
 
 /**
- * A drop-in replacement for <video autoPlay loop> that forces playback
- * into a quantized "stop-motion" framerate by manually scrubbing currentTime.
+ * A standard `<video>` wrapper supporting live bilateral filtering.
  *
  * When `smoothing` is true, an overlay canvas applies a bilateral (surface
- * blur) filter — smoothing skin while preserving edges.
+ * blur) filter — smoothing skin while preserving edges across the native
+ * framerate playback.
  *
  * The video element is always mounted so toggling props never interrupts
  * playback.
  */
-export default function StopMotionVideo({
+export default function SmoothedVideo({
   src,
-  fps = 6,
   smoothing = false,
   className,
   style,
 }: {
   src: string;
-  fps?: number;
   smoothing?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const smoothingRef = useRef(smoothing);
-  smoothingRef.current = smoothing;
 
-  // Single tick loop: scrub the video at `fps` AND optionally paint the
-  // bilateral-filtered result onto the canvas every frame.
+  // Canvas-based bilateral rendering when smoothing is active
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const canvas = canvasRef.current;
+    if (!video || !canvas || !smoothing) return;
 
     let active = true;
-    let lastTick = performance.now();
-    let virtualTime = 0;
+    let frameCount = 0;
+    let lastTime = -1;
 
-    video.pause();
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
 
-    const frameDurationMs = 1000 / fps;
-
-    const tick = (now: DOMHighResTimeStamp) => {
+    const draw = () => {
       if (!active) return;
 
-      if (!video.duration || !Number.isFinite(video.duration)) {
-        requestAnimationFrame(tick);
+      frameCount++;
+
+      // Process every 4th rAF (~15fps) — bilateral filter is imperceptible above this
+      if (frameCount % 4 !== 0) {
+        requestAnimationFrame(draw);
         return;
       }
 
-      const delta = now - lastTick;
-      if (delta >= frameDurationMs) {
-        lastTick = now - (delta % frameDurationMs);
-        virtualTime += 1 / fps;
-        if (virtualTime >= video.duration) virtualTime = 0;
-        video.currentTime = virtualTime;
-      }
+      if (video.readyState >= 2 && video.videoWidth > 0 && !video.paused && !video.ended) {
+        // Skip if the video frame hasn't actually changed
+        if (video.currentTime !== lastTime) {
+          lastTime = video.currentTime;
 
-      // Paint the bilateral canvas if smoothing is on
-      if (smoothingRef.current && video.readyState >= 2) {
-        const canvas = canvasRef.current;
-        if (canvas) {
-          const ctx = canvas.getContext("2d", { willReadFrequently: true });
-          if (ctx) {
-            const scale = 0.5;
-            const w = Math.round(video.videoWidth * scale);
-            const h = Math.round(video.videoHeight * scale);
-            if (canvas.width !== w) canvas.width = w;
-            if (canvas.height !== h) canvas.height = h;
-            ctx.drawImage(video, 0, 0, w, h);
-            applyBilateralFilter(ctx, w, h);
-          }
+          // Use a downscaled resolution for performance
+          const scale = 0.5;
+          const w = Math.round(video.videoWidth * scale);
+          const h = Math.round(video.videoHeight * scale);
+
+          if (canvas.width !== w) canvas.width = w;
+          if (canvas.height !== h) canvas.height = h;
+
+          ctx.drawImage(video, 0, 0, w, h);
+          applyBilateralFilter(ctx, w, h);
         }
       }
 
-      requestAnimationFrame(tick);
+      requestAnimationFrame(draw);
     };
 
-    requestAnimationFrame(tick);
-
-    const onMeta = () => {
-      virtualTime = 0;
-      video.currentTime = 0;
-    };
-    video.addEventListener("loadedmetadata", onMeta);
-
+    const raf = requestAnimationFrame(draw);
     return () => {
       active = false;
-      video.removeEventListener("loadedmetadata", onMeta);
+      cancelAnimationFrame(raf);
     };
-  }, [src, fps]);
+  }, [src, smoothing]);
 
   return (
-    <div className={className} style={{ ...style, position: "relative", overflow: "hidden" }}>
+    <div
+      className={className}
+      style={{
+        ...style,
+        position: className?.includes("absolute") ? "absolute" : "relative",
+        overflow: "hidden",
+      }}
+    >
       {/* Always-mounted video; hidden when smoothing paints to the canvas */}
       <video
         ref={videoRef}
         src={src}
+        autoPlay
+        loop
         muted
         playsInline
         style={{
@@ -108,7 +101,8 @@ export default function StopMotionVideo({
           height: "100%",
           objectFit: "cover",
           display: "block",
-          visibility: smoothing ? "hidden" : "visible",
+          opacity: smoothing ? 0 : 1,
+          transform: "rotateY(180deg)",
         }}
       />
       {/* Canvas overlay — only visible when smoothing is active */}
@@ -121,6 +115,7 @@ export default function StopMotionVideo({
           height: "100%",
           objectFit: "cover",
           display: smoothing ? "block" : "none",
+          transform: "rotateY(180deg)",
         }}
       />
     </div>
