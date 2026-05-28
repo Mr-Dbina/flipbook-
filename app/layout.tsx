@@ -16,7 +16,7 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
-  title: "Flipbook Booth",
+  title: "Flipbook Studio",
   description: "Record, style, and print your very own flip book.",
 };
 

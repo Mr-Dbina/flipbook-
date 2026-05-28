@@ -1,4 +1,4 @@
-# Flipbook Booth
+# Flipbook Studio
 
 Kiosk-style web app for recording a short video, applying a frame and filter, and exporting a printable flipbook PDF. Built with Next.js 16, React 19, and Tailwind v4. Everything runs client-side.
 

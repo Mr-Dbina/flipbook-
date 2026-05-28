@@ -22,7 +22,7 @@ export default function HomeIdle() {
           <Book className="h-16 w-16 sm:h-20 sm:w-20" />
         </span>
         <div>
-          <h1 className="text-6xl text-ink sm:text-7xl">Flipbook Booth</h1>
+          <h1 className="text-6xl text-ink sm:text-7xl">Flipbook Studio</h1>
           <p className="mt-3 text-xl text-ink-soft sm:text-2xl">
             Record a moment. Flip it to life.
           </p>
