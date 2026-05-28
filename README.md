@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flipbook Booth
 
-## Getting Started
+Kiosk-style web app for recording a short video, applying a frame and filter, and exporting a printable flipbook PDF. Built with Next.js 16, React 19, and Tailwind v4. Everything runs client-side.
 
-First, run the development server:
+## Prerequisites
+
+- Node.js 20+
+- A package manager: `bun`, `npm`, `pnpm`, or `yarn`
+- A modern browser with camera access (Chrome, Edge, or Firefox recommended)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install
+bun install        # or: npm install
+
+# Run the dev server
+bun run dev        # or: npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000> and grant camera permission.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Bun             | npm             | What it does                              |
+| --------------- | --------------- | ----------------------------------------- |
+| `bun run dev`   | `npm run dev`   | Start the dev server on port 3000         |
+| `bun run build` | `npm run build` | Production build                          |
+| `bun run start` | `npm run start` | Serve the production build                |
+| `bun run lint`  | `npm run lint`  | Run ESLint                                |
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  layout.tsx         Root layout, fonts, BoothProvider
+  page.tsx           Idle landing screen
+  globals.css        Tailwind v4 + design tokens
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+  welcome/           Intro
+  capture/           Camera + recording
+  frame/             Pick a frame style
+  enhance/           Apply filters
+  payment/           Payment screen
+  output/            Preview + export PDF
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  _components/       Shared UI
+  _lib/              Booth context, frame extraction, filters, PDF builder
 
-## Deploy on Vercel
+public/              Static assets
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+User flow: `/  →  /welcome  →  /capture  →  /frame  →  /enhance  →  /payment  →  /output`. Shared state lives in `app/_lib/booth-context.tsx`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Conventions
+
+- Import from project root with `@/...` (e.g. `@/app/_components/icons`)
+- `_components` and `_lib` folders are ignored by the router — keep shared code there
+- Client components need `"use client"` at the top
+- Style with Tailwind utilities; design tokens live in `app/globals.css`
+- This is **Next.js 16** — APIs differ from older versions. Check `node_modules/next/dist/docs/` before relying on patterns you remember from 13/14
