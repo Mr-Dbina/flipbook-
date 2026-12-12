@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Pastel palette — anchored on the reference pink/cream */
-  --color-blush: #f29cc3;
-  --color-blush-soft: #f9cede;
-  --color-blush-deep: #ee7faa;
-  --color-cream: #fdf6f0;
-  --color-card: #f1eeec;
-  --color-mint: #b8e6d4;
-  --color-lavender: #d7c7f2;
-  --color-butter: #ffe2a8;
-  --color-ink: #6b5560;
-  --color-ink-soft: #9c8893;
+  /* Dark-mode neubrutalist palette */
+  --color-canvas-black: #09090b;
+  --color-surface-dark: #141417;
+  --color-surface-raised: #18181b;
+  --color-neon-lime: #ccff00;
+  --color-electric-blue: #00f0ff;
+  --color-hyper-orange: #ff4d00;
 
-  --font-display: var(--font-fredoka);
-  --font-body: var(--font-quicksand);
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Hard offset shadows — zero blur */
+  --shadow-brutal: 4px 4px 0 0 #000000;
+  --shadow-brutal-lg: 6px 6px 0 0 #000000;
+  --shadow-brutal-lime: 4px 4px 0 0 #ccff00;
+  --shadow-brutal-blue: 4px 4px 0 0 #00f0ff;
+  --shadow-brutal-orange: 4px 4px 0 0 #ff4d00;
+  --shadow-brutal-white: 4px 4px 0 0 #ffffff;
 }
 
 html,
@@ -24,8 +29,8 @@ body {
 
 body {
   margin: 0;
-  background: var(--color-blush);
-  color: var(--color-ink);
+  background: var(--color-canvas-black);
+  color: #ffffff;
   font-family: var(--font-body), system-ui, sans-serif;
   /* Kiosk: no scrolling, no text selection / tap highlight jitter */
   overflow: hidden;
@@ -39,7 +44,8 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 /*
@@ -61,59 +67,40 @@ h3 {
   top: 10.026%;
   width: 60.567%;
   height: 80.72%;
-  border-radius: 3.6cqh;
-  background-color: var(--color-card);
+  border-radius: 0;
+  background-color: var(--color-surface-dark);
   overflow: hidden;
 }
 
-/* Soft entrance used across screens */
+/* Entrance used across screens */
 @keyframes booth-fade-in {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.99);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes booth-pop {
   0% {
-    transform: scale(0.6);
+    transform: scale(0.85);
     opacity: 0;
   }
-  60% {
-    transform: scale(1.12);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes booth-pulse {
-  0%,
   100% {
     transform: scale(1);
     opacity: 1;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 0.85;
   }
 }
 
 .animate-fade-in {
-  animation: booth-fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: booth-fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-pop {
-  animation: booth-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-pulse-soft {
-  animation: booth-pulse 2s ease-in-out infinite;
+  animation: booth-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes booth-progress {

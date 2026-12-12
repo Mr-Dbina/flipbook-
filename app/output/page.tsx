@@ -99,7 +99,7 @@ export default function OutputPage() {
 
   return (
     <ScreenShell
-      title={phase === "printing" ? "Printing your flip book…" : "Thank you!"}
+      title={phase === "printing" ? "Printing your flip book" : "Thank you"}
       subtitle={
         phase === "printing"
           ? "Slicing your clips into pages and binding them up"
@@ -109,17 +109,17 @@ export default function OutputPage() {
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5">
         {phase === "printing" ? (
           <>
-            <span className="flex h-28 w-28 items-center justify-center rounded-3xl bg-blush-soft text-blush-deep animate-pulse-soft">
-              <Printer className="h-14 w-14" />
+            <span className="flex h-24 w-24 items-center justify-center border-2 border-neon-lime bg-surface-raised text-neon-lime shadow-brutal-lime">
+              <Printer className="h-12 w-12" />
             </span>
             <div className="w-full max-w-md">
-              <div className="h-4 overflow-hidden rounded-full bg-cream shadow-inner">
+              <div className="h-6 overflow-hidden border-2 border-white bg-black">
                 <div
-                  className="h-full rounded-full bg-blush-deep transition-all duration-200"
+                  className="h-full bg-neon-lime transition-all duration-200"
                   style={{ width: `${Math.round(progress * 100)}%` }}
                 />
               </div>
-              <p className="mt-3 text-center font-display text-lg text-ink-soft">
+              <p className="mt-3 text-center font-mono text-sm font-bold uppercase tracking-[0.12em] text-white/70">
                 {Math.round(progress * 100)}%
               </p>
             </div>
@@ -127,7 +127,7 @@ export default function OutputPage() {
         ) : (
           <>
             <FlipbookPlayer pages={pages} />
-            <p className="text-center font-display text-xl text-ink">
+            <p className="text-center font-mono text-xs uppercase tracking-[0.1em] text-white/60">
               Flip through it to watch your moment play
             </p>
             <div className="flex flex-col items-center gap-3 sm:flex-row">

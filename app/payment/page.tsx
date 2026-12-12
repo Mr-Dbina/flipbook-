@@ -13,7 +13,7 @@ function FakeQR() {
   const cells = 13;
   return (
     <div
-      className="grid gap-[2px] rounded-2xl bg-white p-3 shadow-inner"
+      className="grid gap-[2px] border-2 border-white bg-white p-3 shadow-brutal-lime"
       style={{ gridTemplateColumns: `repeat(${cells}, 1fr)` }}
     >
       {Array.from({ length: cells * cells }).map((_, i) => {
@@ -27,7 +27,7 @@ function FakeQR() {
         return (
           <span
             key={i}
-            className={`aspect-square rounded-[1px] ${on ? "bg-ink" : "bg-transparent"}`}
+            className={`aspect-square ${on ? "bg-black" : "bg-transparent"}`}
           />
         );
       })}
@@ -49,43 +49,43 @@ export default function PaymentPage() {
   return (
     <ScreenShell
       step={1}
-      title={phase === "confirmed" ? "Payment confirmed!" : "Choose how to pay"}
-      subtitle={phase === "confirmed" ? "Getting your booth ready…" : "One flip book — $5.00"}
+      title={phase === "confirmed" ? "Payment confirmed" : "Choose how to pay"}
+      subtitle={phase === "confirmed" ? "Getting your booth ready…" : "One flip book // $5.00"}
     >
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
         {phase === "choose" && (
-          <div className="grid w-full max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
             <button
               onClick={() => setPhase("cash")}
-              className="animate-fade-in flex flex-col items-center gap-3 rounded-3xl bg-cream p-10 shadow-md transition-all hover:-translate-y-1 hover:bg-white active:scale-95 cursor-pointer"
+              className="animate-fade-in flex flex-col items-start gap-3 border-2 border-white bg-surface-raised p-8 text-left shadow-brutal-white transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer"
             >
-              <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-blush-soft text-blush-deep">
-                <Cash className="h-10 w-10" />
+              <span className="flex h-16 w-16 items-center justify-center border-2 border-black bg-neon-lime text-black">
+                <Cash className="h-8 w-8" />
               </span>
-              <span className="font-display text-2xl font-semibold text-ink">Insert Cash</span>
-              <span className="text-ink-soft">Pop your bill into the slot</span>
+              <span className="font-display text-2xl font-bold uppercase tracking-[-0.01em] text-white">Insert Cash</span>
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-white/50">Pop your bill into the slot</span>
             </button>
             <button
               onClick={() => setPhase("qr")}
-              className="animate-fade-in flex flex-col items-center gap-3 rounded-3xl bg-cream p-10 shadow-md transition-all hover:-translate-y-1 hover:bg-white active:scale-95 cursor-pointer"
+              className="animate-fade-in flex flex-col items-start gap-3 border-2 border-white bg-surface-raised p-8 text-left shadow-brutal-white transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer"
               style={{ animationDelay: "90ms" }}
             >
-              <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-blush-soft text-blush-deep">
-                <Phone className="h-10 w-10" />
+              <span className="flex h-16 w-16 items-center justify-center border-2 border-black bg-electric-blue text-black">
+                <Phone className="h-8 w-8" />
               </span>
-              <span className="font-display text-2xl font-semibold text-ink">Scan QR</span>
-              <span className="text-ink-soft">Pay from your phone</span>
+              <span className="font-display text-2xl font-bold uppercase tracking-[-0.01em] text-white">Scan QR</span>
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-white/50">Pay from your phone</span>
             </button>
           </div>
         )}
 
         {phase === "cash" && (
           <div className="animate-fade-in flex flex-col items-center gap-6 text-center">
-            <span className="flex h-28 w-28 items-center justify-center rounded-3xl bg-blush-soft text-blush-deep animate-pulse-soft">
-              <Cash className="h-14 w-14" />
+            <span className="flex h-24 w-24 items-center justify-center border-2 border-neon-lime bg-surface-raised text-neon-lime shadow-brutal-lime">
+              <Cash className="h-12 w-12" />
             </span>
-            <p className="max-w-md text-xl text-ink">
-              Please insert your cash into the slot below.
+            <p className="max-w-md font-mono text-sm uppercase tracking-[0.08em] text-white/70">
+              Please insert your cash into the slot below
             </p>
             <div className="flex gap-4">
               <BoothButton variant="secondary" onClick={() => setPhase("choose")}>
@@ -102,7 +102,9 @@ export default function PaymentPage() {
         {phase === "qr" && (
           <div className="animate-fade-in flex flex-col items-center gap-5 text-center">
             <FakeQR />
-            <p className="text-lg text-ink">Scan with your phone camera to pay.</p>
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-white/70">
+              Scan with your phone camera to pay
+            </p>
             <div className="flex gap-4">
               <BoothButton variant="secondary" onClick={() => setPhase("choose")}>
                 <ArrowLeft className="h-5 w-5" />
@@ -117,8 +119,8 @@ export default function PaymentPage() {
 
         {phase === "confirmed" && (
           <div className="animate-pop flex flex-col items-center gap-4">
-            <span className="flex h-32 w-32 items-center justify-center rounded-full bg-mint text-ink shadow-lg">
-              <Check className="h-16 w-16" />
+            <span className="flex h-28 w-28 items-center justify-center border-2 border-black bg-neon-lime text-black shadow-brutal-white">
+              <Check className="h-14 w-14" />
             </span>
           </div>
         )}

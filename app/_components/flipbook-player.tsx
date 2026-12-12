@@ -22,10 +22,9 @@ export default function FlipbookPlayer({ pages }: { pages: string[] }) {
     <div className="[perspective:1200px]">
       <div className="relative">
         {/* page-stack thickness peeking out behind */}
-        <div className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-r-xl bg-ink/15" />
-        <div className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-r-xl bg-ink/25" />
+        <div className="absolute inset-0 translate-x-[6px] translate-y-[6px] border-2 border-white/20 bg-surface-raised" />
         {/* booklet body */}
-        <div className="relative flex overflow-hidden rounded-xl shadow-2xl shadow-ink/25">
+        <div className="relative flex overflow-hidden border-2 border-white bg-black shadow-brutal-blue">
           <img
             src={pages[index]}
             alt="Flip book page"

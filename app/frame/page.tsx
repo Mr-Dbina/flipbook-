@@ -63,15 +63,14 @@ export default function FramePage() {
         <div className="flex flex-1 items-center justify-center p-4">
           {isExtracting && rawBitmaps.length === 0 ? (
             <div className="flex flex-col items-center gap-3">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-cream border-t-blush-deep" />
-              <p className="font-display text-sm text-ink-soft">Building preview…</p>
+              <div className="h-10 w-10 animate-spin border-2 border-white/20 border-t-neon-lime" />
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/50">Building preview…</p>
             </div>
           ) : rawBitmaps.length > 0 ? (
             <div className="[perspective:1200px]">
               <div className="relative">
-                <div className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-r-xl bg-ink/15" />
-                <div className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-r-xl bg-ink/25" />
-                <div className="relative flex overflow-hidden rounded-xl shadow-2xl shadow-ink/25">
+                <div className="absolute inset-0 translate-x-[6px] translate-y-[6px] border-2 border-white/20 bg-surface-raised" />
+                <div className="relative flex overflow-hidden border-2 border-white bg-black shadow-brutal-blue">
                   <canvas
                     ref={canvasRef}
                     className="block"
@@ -85,13 +84,13 @@ export default function FramePage() {
 
         {/* Frame chooser */}
         <div className="flex flex-[1.1] flex-col gap-4">
-          <div className="flex gap-2 rounded-full bg-cream p-1.5">
+          <div className="flex gap-2 border-2 border-white/15 bg-surface-raised p-1.5">
             {(["solid", "themed"] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`flex-1 rounded-full py-2.5 font-display text-base font-semibold capitalize transition-all cursor-pointer ${
-                  tab === t ? "bg-blush-deep text-white shadow" : "text-ink-soft"
+                className={`flex-1 py-2.5 font-display text-sm font-bold uppercase tracking-[0.02em] transition-colors cursor-pointer ${
+                  tab === t ? "bg-neon-lime text-black" : "text-white/50 hover:text-white"
                 }`}
               >
                 {t === "solid" ? "Solid color" : "Themed design"}
@@ -108,17 +107,17 @@ export default function FramePage() {
                   <button
                     key={swatch.value}
                     onClick={() => setFrame({ kind: "solid", value: swatch.value })}
-                    className={`flex flex-col items-center gap-1.5 transition-all active:scale-95 cursor-pointer`}
+                    className={`flex flex-col items-center gap-1.5 cursor-pointer`}
                   >
                     <span
-                      className={`aspect-square w-full rounded-2xl shadow-md transition-all ${
+                      className={`aspect-square w-full border-2 transition-all ${
                         selected
-                          ? "ring-4 ring-blush-deep ring-offset-2 ring-offset-card"
-                          : ""
+                          ? "border-neon-lime shadow-brutal-lime"
+                          : "border-white/20"
                       }`}
                       style={{ backgroundColor: swatch.value }}
                     />
-                    <span className="text-xs font-semibold text-ink-soft">
+                    <span className={`font-mono text-[0.65rem] font-bold uppercase tracking-[0.08em] ${selected ? "text-neon-lime" : "text-white/50"}`}>
                       {swatch.label}
                     </span>
                   </button>
@@ -134,15 +133,22 @@ export default function FramePage() {
                   <button
                     key={theme.id}
                     onClick={() => setFrame({ kind: "themed", value: theme.id })}
-                    className={`flex flex-col items-center gap-1.5 rounded-2xl p-3 shadow-md transition-all active:scale-95 cursor-pointer ${
-                      selected ? "ring-4 ring-blush-deep ring-offset-2 ring-offset-card" : ""
+                    className={`flex flex-col items-center gap-1.5 border-2 p-3 transition-transform active:translate-x-1 active:translate-y-1 cursor-pointer ${
+                      selected
+                        ? "border-neon-lime shadow-brutal-lime"
+                        : "border-white/20"
                     }`}
                     style={{ backgroundColor: theme.bg }}
                   >
                     <FrameMotif type={theme.motif} color={theme.motifColor} size={32} />
-                    <span className="font-display text-sm font-semibold text-ink">
+                    <span className="font-display text-sm font-bold uppercase tracking-[-0.01em] text-white">
                       {theme.label}
                     </span>
+                    {selected && (
+                      <span className="border border-black bg-black px-1.5 py-0.5 font-mono text-[0.55rem] font-bold uppercase tracking-[0.1em] text-neon-lime">
+                        [ACTIVE]
+                      </span>
+                    )}
                   </button>
                 );
               })}

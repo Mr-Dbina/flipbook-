@@ -44,7 +44,7 @@ const defaultState: BoothState = {
   clips: Array.from({ length: CLIP_COUNT }, () => null),
   faceEnhance: { smoothing: false, brightness: false, beauty: false },
   colorFilter: "none",
-  frame: { kind: "solid", value: "#f4a9c7" },
+  frame: { kind: "solid", value: "#ccff00" },
   rawBitmaps: [],
   isExtracting: false,
 };
@@ -93,7 +93,7 @@ export function BoothProvider({ children }: { children: ReactNode }) {
       clips: Array.from({ length: CLIP_COUNT }, () => null),
       faceEnhance: { smoothing: false, brightness: false, beauty: false },
       colorFilter: "none",
-      frame: { kind: "solid", value: "#f4a9c7" },
+      frame: { kind: "solid", value: "#ccff00" },
       rawBitmaps: [],
       isExtracting: false,
     });
@@ -108,6 +108,7 @@ export function BoothProvider({ children }: { children: ReactNode }) {
     if (validClips.length === 0) return;
 
     const id = ++extractIdRef.current;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState((prev) => ({ ...prev, isExtracting: true }));
 
     // Import lazily to avoid circular module resolution at the top level

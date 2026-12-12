@@ -138,7 +138,7 @@ export default function CapturePage() {
   return (
     <ScreenShell
       step={2}
-      title={mode === "strip" ? "Looking great!" : clipLabel}
+      title={mode === "strip" ? "Looking great" : clipLabel}
       subtitle={
         mode === "strip"
           ? "Here are your three clips"
@@ -150,11 +150,11 @@ export default function CapturePage() {
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6">
         {mode === "strip" ? (
           <>
-            <div className="grid w-full max-w-4xl grid-cols-3 gap-4">
+            <div className="grid w-full max-w-4xl grid-cols-3 gap-3">
               {stripUrls.map((url, i) => (
                 <div
                   key={url}
-                  className="animate-fade-in overflow-hidden rounded-2xl bg-ink/80 shadow-md"
+                  className="animate-fade-in overflow-hidden border-2 border-white bg-black"
                   style={{ animationDelay: `${i * 100}ms` }}
                 >
                   <SmoothedVideo
@@ -171,20 +171,20 @@ export default function CapturePage() {
           </>
         ) : (
           <>
-            <div className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-3xl bg-ink shadow-xl">
+            <div className="relative aspect-video w-full max-w-3xl overflow-hidden border-2 border-white bg-black shadow-brutal-blue">
               <CameraPreview onStream={handleStream} mirrored={true} />
 
               {mode === "countdown" && <Countdown onComplete={startRecording} />}
 
               {mode === "recording" && (
                 <>
-                  <div className="absolute left-4 top-4 z-20 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 text-sm font-semibold text-white">
-                    <span className="h-3 w-3 animate-pulse-soft rounded-full bg-red-500" />
+                  <div className="absolute left-4 top-4 z-20 flex items-center gap-2 border-2 border-hyper-orange bg-black px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.15em] text-white">
+                    <span className="h-2.5 w-2.5 bg-hyper-orange" />
                     REC
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 z-20 h-2 bg-black/20">
+                  <div className="absolute inset-x-0 bottom-0 z-20 h-2 bg-white/10">
                     <div
-                      className="animate-progress h-full bg-blush-deep"
+                      className="animate-progress h-full bg-neon-lime"
                       style={{ animationDuration: `${RECORD_MS}ms` }}
                     />
                   </div>
@@ -200,17 +200,17 @@ export default function CapturePage() {
               )}
             </div>
 
-            {/* clip progress dots */}
-            <div className="flex items-center gap-3">
+            {/* clip progress blocks */}
+            <div className="flex items-center gap-2">
               {Array.from({ length: CLIP_COUNT }).map((_, i) => (
                 <span
                   key={i}
-                  className={`h-3 w-3 rounded-full transition-all ${
+                  className={`h-3 border-2 transition-all ${
                     i < current || (i === current && mode === "review")
-                      ? "bg-blush-deep"
+                      ? "w-3 border-neon-lime bg-neon-lime"
                       : i === current
-                        ? "w-8 bg-blush"
-                        : "bg-ink/15"
+                        ? "w-8 border-white bg-white"
+                        : "w-3 border-white/20 bg-transparent"
                   }`}
                 />
               ))}
@@ -223,7 +223,7 @@ export default function CapturePage() {
                 onClick={() => setMode("countdown")}
               >
                 {cameraReady && (
-                  <span className="h-3 w-3 rounded-full bg-white" />
+                  <span className="h-3 w-3 bg-black" />
                 )}
                 {cameraReady ? "Start recording" : "Waiting for camera…"}
               </BoothButton>
@@ -248,8 +248,8 @@ export default function CapturePage() {
             )}
 
             {(mode === "countdown" || mode === "recording") && (
-              <p className="h-[68px] font-display text-lg text-ink-soft">
-                {mode === "recording" ? "Recording…" : "Get ready!"}
+              <p className="h-[68px] font-mono text-sm uppercase tracking-[0.12em] text-white/60">
+                {mode === "recording" ? "Recording…" : "Get ready"}
               </p>
             )}
           </>

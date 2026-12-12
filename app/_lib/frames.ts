@@ -11,14 +11,14 @@ import type { FrameChoice } from "@/app/_lib/booth-context";
 export type SolidSwatch = { value: string; label: string };
 
 export const SOLID_SWATCHES: SolidSwatch[] = [
-  { value: "#f4a9c7", label: "Blush" },
-  { value: "#ee7faa", label: "Rose" },
-  { value: "#d7c7f2", label: "Lavender" },
-  { value: "#b8e6d4", label: "Mint" },
-  { value: "#ffe2a8", label: "Butter" },
-  { value: "#a8d8ff", label: "Sky" },
-  { value: "#fdf6f0", label: "Cream" },
-  { value: "#6b5560", label: "Cocoa" },
+  { value: "#ccff00", label: "Acid" },
+  { value: "#00f0ff", label: "Electric" },
+  { value: "#ff4d00", label: "Hyper" },
+  { value: "#ffffff", label: "Bone" },
+  { value: "#a1a1aa", label: "Chrome" },
+  { value: "#52525b", label: "Slate" },
+  { value: "#18181b", label: "Graphite" },
+  { value: "#09090b", label: "Ink" },
 ];
 
 export type MotifType = "heart" | "star" | "dot" | "flower" | "confetti";
@@ -34,16 +34,16 @@ export type ThemedFrame = {
 };
 
 export const THEMED_FRAMES: ThemedFrame[] = [
-  { id: "hearts", label: "Sweetheart", bg: "#f9cede", motif: "heart", motifColor: "#ffffff" },
-  { id: "stars", label: "Stardust", bg: "#d7c7f2", motif: "star", motifColor: "#ffffff" },
-  { id: "blossom", label: "Blossom", bg: "#b8e6d4", motif: "flower", motifColor: "#ffffff" },
-  { id: "polka", label: "Polka", bg: "#ffe2a8", motif: "dot", motifColor: "#ffffff" },
-  { id: "confetti", label: "Confetti", bg: "#cfe8ff", motif: "confetti", motifColor: "#ffffff" },
+  { id: "hearts", label: "Sweetheart", bg: "#ff4d00", motif: "heart", motifColor: "#ffffff" },
+  { id: "stars", label: "Stardust", bg: "#09090b", motif: "star", motifColor: "#ccff00" },
+  { id: "blossom", label: "Blossom", bg: "#00f0ff", motif: "flower", motifColor: "#09090b" },
+  { id: "polka", label: "Polka", bg: "#ccff00", motif: "dot", motifColor: "#09090b" },
+  { id: "confetti", label: "Confetti", bg: "#18181b", motif: "confetti", motifColor: "#ffffff" },
 ];
 
 const themedById = new Map(THEMED_FRAMES.map((f) => [f.id, f]));
 
-export const CONFETTI_PALETTE = ["#f4a9c7", "#d7c7f2", "#b8e6d4", "#ffd27f", "#a8d8ff"];
+export const CONFETTI_PALETTE = ["#ccff00", "#00f0ff", "#ff4d00", "#ffffff", "#a1a1aa"];
 
 export type ResolvedFrame = {
   borderColor: string;

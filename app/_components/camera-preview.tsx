@@ -73,7 +73,7 @@ export default function CameraPreview({
   }, [start]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-3xl bg-ink/90">
+    <div className="relative h-full w-full overflow-hidden bg-black">
       <video
         ref={videoRef}
         muted
@@ -87,18 +87,18 @@ export default function CameraPreview({
       />
 
       {status === "loading" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/60 text-white">
-          <span className="h-10 w-10 animate-spin rounded-full border-4 border-white/30 border-t-white" />
-          <p className="font-display text-lg">Waking up the camera…</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/70 text-white">
+          <span className="h-10 w-10 animate-spin border-2 border-white/20 border-t-neon-lime" />
+          <p className="font-mono text-xs uppercase tracking-[0.12em]">Waking up the camera…</p>
         </div>
       )}
 
       {status === "error" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-cream px-8 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blush-soft text-blush-deep">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-surface-dark px-8 text-center">
+          <span className="flex h-16 w-16 items-center justify-center border-2 border-hyper-orange bg-surface-raised text-hyper-orange">
             <Camera className="h-8 w-8" />
           </span>
-          <p className="max-w-sm text-lg text-ink">{message}</p>
+          <p className="max-w-sm font-mono text-sm uppercase tracking-[0.06em] text-white/70">{message}</p>
           <BoothButton
             onClick={() => {
               setStatus("loading");

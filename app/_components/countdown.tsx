@@ -27,10 +27,10 @@ export default function Countdown({
   if (n <= 0) return null;
 
   return (
-    <div className="absolute inset-0 z-20 flex items-center justify-center bg-ink/30 backdrop-blur-sm">
+    <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/60">
       <span
         key={n}
-        className="animate-pop font-display text-[9rem] font-bold leading-none text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)]"
+        className="animate-pop font-display text-[9rem] font-bold uppercase leading-none text-neon-lime"
       >
         {n}
       </span>

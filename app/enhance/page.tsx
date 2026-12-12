@@ -50,7 +50,7 @@ export default function EnhancePage() {
           {urls.map((url) => (
             <div
               key={url}
-              className="overflow-hidden rounded-xl bg-ink/80 shadow-md"
+              className="overflow-hidden border-2 border-white bg-black"
             >
               <SmoothedVideo
                 src={url}
@@ -63,9 +63,11 @@ export default function EnhancePage() {
         </div>
 
         {/* Controls */}
-        <div className="flex min-h-0 flex-[1.1] flex-col gap-5 overflow-y-auto px-2 pb-2">
+        <div className="flex min-h-0 flex-[1.1] flex-col gap-5 overflow-y-auto pb-2">
           <div>
-            <h2 className="mb-3 font-display text-xl text-ink">Face enhancement</h2>
+            <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.15em] text-white/50">
+              01 // Face enhancement
+            </h2>
             <div className="grid grid-cols-3 gap-3">
               {FACE_ENHANCERS.map((option) => {
                 const on = faceEnhance[option.id];
@@ -73,22 +75,26 @@ export default function EnhancePage() {
                   <button
                     key={option.id}
                     onClick={() => toggleFaceEnhance(option.id)}
-                    className={`flex flex-col items-center gap-1 rounded-2xl p-4 text-center transition-all active:scale-95 cursor-pointer ${
+                    className={`flex flex-col items-center gap-1 border-2 p-4 text-center transition-transform active:translate-x-1 active:translate-y-1 cursor-pointer ${
                       on
-                        ? "bg-blush-deep text-white shadow-md ring-2 ring-blush-deep ring-offset-2 ring-offset-card"
-                        : "bg-cream text-ink hover:bg-white"
+                        ? "border-black bg-neon-lime text-black shadow-brutal-white"
+                        : "border-white/15 bg-surface-raised text-white hover:border-white"
                     }`}
                   >
-                    <span className="font-display text-base font-semibold">
+                    <span className="font-display text-base font-bold uppercase tracking-[-0.01em]">
                       {option.label}
                     </span>
-                    <span
-                      className={`text-xs ${on ? "text-white/80" : "text-ink-soft"}`}
-                    >
+                    <span className={`text-xs ${on ? "text-black/70" : "text-white/50"}`}>
                       {option.description}
                     </span>
-                    <span className="mt-1 text-xs font-bold uppercase tracking-wide">
-                      {on ? "On" : "Off"}
+                    <span
+                      className={`mt-1 border-2 px-2 py-0.5 font-mono text-[0.6rem] font-bold uppercase tracking-[0.1em] ${
+                        on
+                          ? "border-black bg-black text-neon-lime"
+                          : "border-white/30 text-white/40"
+                      }`}
+                    >
+                      {on ? "[ACTIVE]" : "Off"}
                     </span>
                   </button>
                 );
@@ -97,7 +103,9 @@ export default function EnhancePage() {
           </div>
 
           <div>
-            <h2 className="mb-3 font-display text-xl text-ink">Color filter</h2>
+            <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.15em] text-white/50">
+              02 // Color filter
+            </h2>
             <div className="grid grid-cols-3 gap-3">
               {COLOR_FILTERS.map((option) => {
                 const selected = colorFilter === option.id;
@@ -105,10 +113,10 @@ export default function EnhancePage() {
                   <button
                     key={option.id}
                     onClick={() => setColorFilter(option.id)}
-                    className={`rounded-2xl px-3 py-4 font-display text-base font-semibold transition-all active:scale-95 cursor-pointer ${
+                    className={`border-2 px-3 py-4 font-display text-base font-bold uppercase tracking-[-0.01em] transition-transform active:translate-x-1 active:translate-y-1 cursor-pointer ${
                       selected
-                        ? "bg-blush-deep text-white shadow-md ring-2 ring-blush-deep ring-offset-2 ring-offset-card"
-                        : "bg-cream text-ink hover:bg-white"
+                        ? "border-black bg-electric-blue text-black shadow-brutal-white"
+                        : "border-white/15 bg-surface-raised text-white hover:border-white"
                     }`}
                   >
                     {option.label}

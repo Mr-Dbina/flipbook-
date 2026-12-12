@@ -52,17 +52,17 @@ export default function FramedMedia({
 
   return (
     <div
-      className={`relative overflow-hidden shadow-lg shadow-ink/10 ${className}`}
+      className={`relative overflow-hidden border-2 border-white ${className}`}
       style={{ backgroundColor: borderColor }}
     >
       <div 
-        className="absolute overflow-hidden bg-ink/80"
+        className="absolute overflow-hidden bg-black"
         style={{
           left: "35.052%",
           top: "10.026%",
           width: "60.567%",
           height: "80.720%",
-          borderRadius: "3.6cqh",
+          borderRadius: 0,
         }}
       >
         {children}
